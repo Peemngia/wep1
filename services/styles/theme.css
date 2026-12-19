@@ -1,0 +1,265 @@
+/* =====================================================================
+   Razex – Master Theme (Global UI + Cursor + Animation)
+   ไฟล์นี้ใช้ควบคุมทุกหน้าเว็บ
+   ===================================================================== */
+
+/* ---------- 1. Design Tokens & Base ---------- */
+:root {
+    /* สีหลัก (จะโดนเขียนทับด้วย PHP ในหน้าเว็บ) */
+    --main: #39c3fe; 
+    --main-rgb: 57, 195, 254;
+    --sub: #0d99ff;  
+    --sub-rgb: 13, 153, 255;
+    
+    --text: #0e1116;
+    --text-soft: #525b6b;
+    --text-mute: #8a94a6;
+    --line: rgba(14, 17, 22, 0.07);
+    
+    --main-05: rgba(var(--main-rgb), 0.05);
+    --main-10: rgba(var(--main-rgb), 0.10);
+    --main-20: rgba(var(--main-rgb), 0.20);
+    --main-30: rgba(var(--main-rgb), 0.30);
+    --main-50: rgba(var(--main-rgb), 0.50);
+
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 26px;
+    --r-xl: 34px;
+    --r-full: 999px;
+
+    --shadow-sm: 0 4px 16px rgba(14, 17, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(14, 17, 22, 0.08);
+    --shadow-lg: 0 24px 64px rgba(14, 17, 22, 0.12);
+    
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Kanit', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--main);
+    color: #fff;
+}
+
+/* ---------- 2. อนิเมชันโลโก้ลอย (Floating Animation) ---------- */
+/* วิธีใช้: เติมคลาส floating-logo ในแท็ก <img> เช่น <img src="..." class="floating-logo"> */
+@keyframes floatLogo {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating-logo {
+    animation: floatLogo 4s ease-in-out infinite;
+    filter: drop-shadow(0 15px 25px rgba(var(--main-rgb), 0.25));
+    transition: transform 0.3s var(--ease);
+}
+
+.floating-logo:hover {
+    transform: scale(1.08);
+    animation-play-state: paused; /* หยุดลอยชั่วคราวเมื่อเมาส์ชี้ */
+}
+
+/* ---------- 3. แก้ปัญหาเมาส์หลุด 100% (Future Cursor Arrow) ---------- */
+/* บังคับทุก Element ทั่วไป */
+*, 
+*::before, 
+*::after,
+html, 
+body {
+    cursor: url('https://cdn.cursors-4u.net/previews/normal-9e607e2c-64.webp') 28 24, auto !important;
+}
+
+/* เจาะจง Element ที่เบราว์เซอร์มักบังคับเป็นรูปอื่น (ปุ่ม, ลิงก์, ช่องกรอก, ป๊อปอัป) */
+a, a *, 
+button, button *, 
+input, 
+textarea, 
+select, 
+option,
+label,
+summary,
+[role="button"],
+[type="file"],
+.btn, 
+.nav-link, 
+.dropdown-item,
+.swal2-container *,
+.swal2-container button,
+.swal2-container input {
+    cursor: url('https://cdn.cursors-4u.net/previews/normal-9e607e2c-64.webp') 28 24, auto !important;
+}
+
+/* บังคับตอน Hover, Focus, Active (ป้องกันการหลุดตอนเมาส์ชี้หรือคลิก) */
+*:hover, *:focus, *:active,
+a:hover, a:focus, a:active,
+button:hover, button:focus, button:active,
+input:hover, input:focus, input:active,
+textarea:hover, textarea:focus, textarea:active {
+    cursor: url('https://cdn.cursors-4u.net/previews/normal-9e607e2c-64.webp') 28 24, auto !important;
+}
+
+/* ---------- 4. Navbar & UI Polish ---------- */
+#MainNav {
+    transform: none !important;
+    animation: none !important;
+    background: rgba(255, 255, 255, .86) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .75) !important;
+    border-radius: 999px !important;
+    box-shadow: var(--shadow-md) !important;
+    width: min(1200px, 94%) !important;
+    padding: 6px 14px !important;
+    z-index: 1030;
+}
+
+#MainNav a,
+#MainNav button,
+#MainNav ul,
+#MainNav img,
+#MainNav .logo {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+#MainNav .navbar-brand img,
+#MainNav .logo {
+    max-height: 46px;
+    width: auto;
+    transition: transform .3s var(--ease);
+}
+
+#MainNav .navbar-brand:hover img {
+    transform: scale(1.06);
+}
+
+#MainNav .nav-link {
+    white-space: nowrap;
+    border-radius: 999px !important;
+    padding: .45rem .95rem !important;
+    font-weight: 500;
+    color: #111827 !important;
+    transition: background .25s var(--ease), color .25s var(--ease);
+}
+
+#MainNav .nav-link:hover {
+    background: var(--main-10) !important;
+    color: var(--main) !important;
+}
+
+#MainNav .nav-link.active {
+    background: var(--main-10) !important;
+    color: var(--main) !important;
+    box-shadow: inset 0 0 0 1.5px var(--main-30);
+}
+
+#MainNav .dropdown-menu {
+    border-radius: var(--r-md) !important;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line) !important;
+    padding: 10px !important;
+}
+
+#MainNav .dropdown-item {
+    border-radius: 10px;
+    padding: .55rem .8rem;
+    transition: background .2s;
+}
+
+#MainNav .dropdown-item:hover {
+    background: var(--main-10);
+}
+
+/* ---------- 5. Cards & Buttons ---------- */
+.card-product {
+    border-radius: var(--r-lg) !important;
+    overflow: hidden;
+    background: #fff !important;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+
+.card-product:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-product .product-img img {
+    transition: transform .6s var(--ease);
+}
+
+.card-product:hover .product-img img {
+    transform: scale(1.05);
+}
+
+.btn {
+    border-radius: var(--r-sm);
+    font-weight: 500;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 6. Form & Inputs ---------- */
+.form-control,
+.form-select {
+    border-radius: var(--r-sm);
+    border: 1.5px solid rgba(15, 23, 42, .14);
+    padding: .6rem .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 .22rem var(--main-20);
+    outline: none;
+}
+
+/* ---------- 7. Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--main-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--main);
+}
+
+/* Configurable theme buttons */
+.btn-primary, .btn-main, .nav-btn-primary, .btn-primary-custom {
+    background: linear-gradient(135deg, var(--main), var(--sub)) !important;
+    border-color: var(--main) !important;
+    color: #fff !important;
+}
+.btn-primary:hover:not(:disabled), .btn-main:hover:not(:disabled), .nav-btn-primary:hover, .btn-primary-custom:hover {
+    background: linear-gradient(135deg, var(--sub), var(--main)) !important;
+    filter: brightness(1.04);
+}

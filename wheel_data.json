@@ -1,0 +1,58 @@
+[
+    { 
+        "id": 1, 
+        "name": "เครดิต 50 ฿", 
+        "color": "#FF5733", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 2, 
+        "name": "เกลือ (ไม่ได้อะไร)", 
+        "color": "#4A4A4A", 
+        "type": "zonk",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 3, 
+        "name": "เช่าเว็ปฟรี 1 เดือน", 
+        "color": "#E50914", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 4, 
+        "name": "เครดิต 10 ฿", 
+        "color": "#33FF57", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 5, 
+        "name": "ฟรี Premium", 
+        "color": "#FF0000", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 6, 
+        "name": "เกลือ (ไม่ได้อะไร)", 
+        "color": "#4A4A4A", 
+        "type": "zonk",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 7, 
+        "name": "เครดิต 100 ฿", 
+        "color": "#FFC300", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    },
+    { 
+        "id": 8, 
+        "name": "ลดราคา 10%", 
+        "color": "#3357FF", 
+        "type": "prize",
+        "image": "https://i.postimg.cc/6qWYqngd/removebgbymarjezsom.png"
+    }
+]
